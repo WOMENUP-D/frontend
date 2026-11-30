@@ -405,7 +405,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="lms-main">
-        <header className="lms-top" onPointerLeave={portalMenu.onLeave}>
+        <header className="lms-top">
           <button
             type="button"
             ref={burger}

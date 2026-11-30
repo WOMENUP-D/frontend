@@ -13,7 +13,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useI18n, type MessageKey } from "@/i18n";
 
 /** One page in a section. `guest: true` marks what a visitor sees before
@@ -110,31 +110,20 @@ export function activeChild(pathname: string, children: readonly NavChild[]): st
 export function useSectionMenu(items: Shown[]): {
   pills: ReactNode;
   panel: ReactNode;
-  onLeave: (event: ReactPointerEvent) => void;
 } {
   const pathname = usePathname();
   const { t } = useI18n();
 
-  /* The open section. Opened by pointing at its tab (after a short pause, so
-     sweeping the cursor across the bar does not flash every panel) or by
-     clicking it; closed by leaving the header, Escape, or a click outside. */
+  /* The open section. Opened only by a click (or Enter / Space) on its tab —
+     passing the cursor over the bar opens nothing. Closed by clicking the tab
+     again, Escape, a click anywhere outside the panel, or going to a page. */
   const [openId, setOpenId] = useState<string | null>(null);
   const [focusHref, setFocusHref] = useState<string | null>(null);
-  const timer = useRef<number | undefined>(undefined);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
   const openGroup = items.find(
     (item): item is Extract<Shown, { kind: "group" }> => item.kind === "group" && item.id === openId,
   );
-
-  const schedule = useCallback((next: string | null, delay: number) => {
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      setOpenId(next);
-      setFocusHref(null);
-    }, delay);
-  }, []);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   // A new page closes the panel it was opened from.
   useEffect(() => {
@@ -149,12 +138,23 @@ export function useSectionMenu(items: Shown[]): {
       setOpenId(null);
       back?.focus();
     }
+    // A click outside the panel and its tabs closes it; a click on a tab is
+    // left to the tab's own toggle.
+    function onPointer(event: PointerEvent) {
+      const target = event.target as Node;
+      if (panelRef.current?.contains(target)) return;
+      if (Object.values(triggers.current).some((node) => node?.contains(target))) return;
+      setOpenId(null);
+    }
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
   }, [openId]);
 
   function toggle(id: string, fromKeyboard: boolean) {
-    window.clearTimeout(timer.current);
     const next = openId === id ? null : id;
     setOpenId(next);
     setFocusHref(null);
@@ -164,10 +164,6 @@ export function useSectionMenu(items: Shown[]): {
       requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>("a")?.focus());
     }
   }
-
-  const onLeave = (event: ReactPointerEvent) => {
-    if (event.pointerType === "mouse" && openId) schedule(null, 220);
-  };
 
   const pills = (
       <div className="nav-pills">
@@ -180,7 +176,6 @@ export function useSectionMenu(items: Shown[]): {
                 href={item.href}
                 className={`nav-link ${on ? "active" : ""}`}
                 aria-current={on ? "page" : undefined}
-                onPointerEnter={() => schedule(null, 120)}
               >
                 {t(item.key)}
               </Link>
@@ -198,9 +193,6 @@ export function useSectionMenu(items: Shown[]): {
               className={`nav-link nav-group ${on ? "active" : ""} ${open ? "is-open" : ""}`}
               aria-expanded={open}
               aria-controls="nav-mega"
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") schedule(item.id, openId ? 0 : 140);
-              }}
               onClick={(event) => toggle(item.id, event.detail === 0)}
             >
               {t(item.key)}
@@ -223,10 +215,6 @@ export function useSectionMenu(items: Shown[]): {
             id="nav-mega"
             ref={panelRef}
             className="nav-mega"
-            onPointerEnter={() => window.clearTimeout(timer.current)}
-            onPointerLeave={(event) => {
-              if (event.pointerType === "mouse") schedule(null, 220);
-            }}
           >
             <div className="nav-mega-inner">
               <ul className="nav-mega-list">
@@ -265,5 +253,5 @@ export function useSectionMenu(items: Shown[]): {
       )
   );
 
-  return { pills, panel, onLeave };
+  return { pills, panel };
 }

@@ -7817,34 +7817,40 @@ body:has(.wu) { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); 
 }
 
 /* ---------- Cabinet: five rooms ----------
-   Tabs under her four figures, set as words on a hairline with the open one
-   underlined in blossom pink — the same mark the footer's column names
-   carry. Scrolls sideways on a phone rather than wrapping to two rows. */
+   The tabs are the header's own segmented pill, so the open room reads the
+   same way the open page does up there: filled and raised, the others plain
+   until the pointer is on them. Scrolls sideways on a phone rather than
+   wrapping to two rows. */
 .cab-tabs {
-  display: flex; gap: 4px;
-  border-bottom: 1px solid var(--border);
+  /* The full width of the figures above it, the five tabs sharing it. */
+  display: flex; gap: 2px; width: 100%;
+  padding: 4px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border);
   overflow-x: auto; scrollbar-width: none;
 }
+[data-theme="dark"] .cab-tabs { background: rgba(57, 51, 67, .55); }
 .cab-tabs::-webkit-scrollbar { display: none; }
 .cab-tab {
-  flex: none; position: relative;
-  padding: 14px 16px 15px; border: 0; background: transparent;
-  font: inherit; font-size: .98rem; font-weight: 500; color: var(--text-dim);
-  cursor: pointer; white-space: nowrap; transition: color .15s;
+  flex: 1 0 auto; text-align: center;
+  padding: 9px 18px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: .95rem; font-weight: 500; color: var(--text-dim);
+  cursor: pointer; white-space: nowrap; transition: color .15s, background .15s;
 }
-.cab-tab:hover { color: var(--ink); }
-.cab-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
-.cab-tab[aria-selected="true"]::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px;
-  height: 2px; border-radius: 2px; background: var(--gold);
+.cab-tab:hover { color: var(--ink); background: color-mix(in srgb, var(--control) 45%, transparent); }
+.cab-tab[aria-selected="true"] {
+  color: var(--ink); font-weight: 600;
+  background: var(--control); box-shadow: var(--shadow-sm);
 }
-[data-theme="dark"] .cab-tab[aria-selected="true"]::after { background: #f0aebd; }
-.cab-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 8px; }
+[data-theme="dark"] .cab-tab[aria-selected="true"] {
+  background: rgba(245, 241, 238, .1);
+  box-shadow: inset 0 0 0 1px rgba(240, 174, 189, .45);
+}
+.cab-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .cab-panel { animation: cab-panel-in .18s ease-out; }
 @keyframes cab-panel-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cab-panel { animation: none; } }
 @media (max-width: 600px) {
-  .cab-tab { padding: 12px 12px 13px; font-size: .92rem; }
+  .cab-tab { padding: 8px 13px; font-size: .9rem; }
 }
 
 /* The score under her card: the ring, its name under it, and the two ways

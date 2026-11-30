@@ -171,10 +171,7 @@ export function Nav() {
   const onAuthPage = pathname === "/login" || pathname.startsWith("/parol-tiklash");
 
   return (
-    <nav
-      className="nav"
-      onPointerLeave={menu.onLeave}
-    >
+    <nav className="nav">
       <div className="nav-inner">
         {/* Named for a screen reader: on a phone the wordmark is hidden and
             the blossom alone is decoration. */}
