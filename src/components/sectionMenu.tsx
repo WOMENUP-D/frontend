@@ -50,6 +50,7 @@ export const NAV: readonly NavItem[] = [
       { href: "/imkoniyatlar", key: "mm.allOpps", desc: "mm.allOpps.d", guest: true },
       // Real listings from the job board: the same search, a different source.
       { href: "/vakansiyalar", key: "nav.vacancies", desc: "mm.vacancies.d", guest: true },
+      { href: "/kasblar", key: "nav.professions", desc: "mm.professions.d", guest: true },
       { href: "/imkoniyatlar/biznes", key: "biz.title", desc: "mm.biz.d", guest: true },
       // Found the same way as a listing, though she attends it rather than
       // applies to it.

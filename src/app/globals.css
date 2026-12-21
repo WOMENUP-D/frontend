@@ -7902,3 +7902,70 @@ body:has(.wu) { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); 
     padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px) + 112px);
   }
 }
+
+/* ---- Professions ---------------------------------------------------------
+   The list is an index: names large, one to a line. A profession's skills
+   hang on one branch, and the bud on each says where she stands. */
+.prf-index { list-style: none; margin: 28px 0 0; padding: 0; }
+.prf-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+.prf-row:last-child { border-bottom: 1px solid var(--border); }
+.prf-name { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.15; }
+.prf-name a { color: var(--ink); text-decoration: none; }
+.prf-name a::after { content: ""; position: absolute; inset: 0; }
+.jb-page .prf-name a:focus-visible { outline: none; }
+.prf-row:has(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 4px; }
+@media (hover: hover) { .prf-row:hover .prf-name a { color: var(--primary); } }
+.prf-about p { margin: 0; max-width: 60ch; }
+.prf-about .prf-asks { margin-top: 6px; color: var(--text-dim); font-size: 1rem; }
+.prf-count { margin: 0; color: var(--text-dim); font-size: 1rem; }
+.prf-fit { display: block; margin-top: 4px; color: var(--success); font-weight: 600; }
+@media (min-width: 900px) {
+  .prf-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) minmax(0, 2.4fr); column-gap: 32px; align-items: baseline; }
+}
+
+.prf-start { margin-top: 20px; }
+.prf-section { margin-top: 44px; }
+.prf-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; }
+.prf-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + .8vw, 1.9rem); line-height: 1.2; color: var(--ink); }
+.prf-lead { margin-top: 8px; max-width: 62ch; }
+.prf-standing { margin: 12px 0 0; font-weight: 600; color: var(--ink); }
+
+.prf-branch { list-style: none; margin: 28px 0 0; padding: 0; max-width: 820px; }
+.prf-skill { position: relative; padding: 0 0 34px 44px; scroll-margin-top: calc(var(--header-h) + 20px); }
+.prf-skill::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: -14px; width: 2px; background: var(--gold-soft); }
+.prf-skill:last-child::before { display: none; }
+.prf-skill::after {
+  content: ""; position: absolute; left: 1px; top: 4px; width: 22px; height: 22px;
+  box-sizing: border-box; border-radius: 50%; border: 2px solid var(--primary); background: var(--bg);
+}
+.prf-skill.is-known::after { background: var(--primary); }
+.prf-skill.is-learning::after { background: linear-gradient(to top, var(--primary) 50%, var(--bg) 50%); }
+.prf-skill-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.prf-skill-head h3 { margin: 0; font-size: 1.25rem; line-height: 1.4; color: var(--ink); }
+.prf-plus { color: var(--text-dim); font-size: .95rem; }
+.prf-mark { display: flex; flex-wrap: wrap; margin: 0 0 0 auto; padding: 0; border: 0; min-width: 0; }
+.prf-mark label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: .95rem; color: var(--text-dim); cursor: pointer; border-bottom: 2px solid var(--border); }
+.prf-mark label.is-on { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+.prf-mark label:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (hover: hover) { .prf-mark label:hover { color: var(--ink); } }
+.prf-mark p { flex-basis: 100%; margin: 6px 0 0; color: var(--danger); font-size: .95rem; }
+.prf-note { margin: 6px 0 0; max-width: 62ch; color: var(--text); font-size: 1rem; }
+.prf-courses { list-style: none; margin: 8px 0 0; padding: 0; }
+.prf-courses li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; min-height: 44px; padding: 8px 0; }
+.prf-courses li + li { border-top: 1px solid var(--border); }
+.prf-courses a { color: var(--primary); font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.prf-courses a:hover { text-decoration-color: currentColor; }
+.prf-courses span { color: var(--text-dim); font-size: .95rem; }
+@media (max-width: 640px) {
+  .prf-skill { padding-left: 36px; }
+  .prf-mark { margin-left: 0; flex-basis: 100%; }
+  .prf-mark label { padding: 0 9px; font-size: .9rem; }
+  .prf-courses li { flex-direction: column; align-items: flex-start; }
+}

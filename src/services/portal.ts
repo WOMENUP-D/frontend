@@ -1403,6 +1403,55 @@ export interface CourseSuggestions {
   items: SuggestedCourse[];
 }
 
+// ---- Professions ---------------------------------------------------------------
+//
+// Ten jobs, the skills each asks for and the courses that teach them. `fit`
+// and `standing` are the reader's own and null for a visitor.
+
+type Words = Record<string, string>;
+
+export interface ProfessionFit {
+  known: number;
+  total: number;
+}
+
+export interface Profession {
+  slug: string;
+  title_i18n: Words;
+  summary_i18n: Words;
+  skills: Words[];
+  course_count: number;
+  fit: ProfessionFit | null;
+}
+
+export type SkillStanding = "known" | "learning" | "missing";
+
+export interface ProfessionCourse {
+  id: string;
+  title_i18n: Words;
+  provider: string | null;
+  language: string | null;
+}
+
+export interface ProfessionSkill {
+  slug: string;
+  name_i18n: Words;
+  core: boolean;
+  note_i18n: Words | null;
+  standing: SkillStanding | null;
+  courses: ProfessionCourse[];
+}
+
+export interface ProfessionDetail {
+  slug: string;
+  title_i18n: Words;
+  summary_i18n: Words;
+  vacancy_query: string;
+  skills: ProfessionSkill[];
+  course_count: number;
+  fit: ProfessionFit | null;
+}
+
 // ---- Vacancy marketplace ------------------------------------------------------
 //
 // Real listings from the configured job board (HeadHunter today), in the
@@ -2680,6 +2729,12 @@ export const portal = {
   opportunityCourses: (id: string) =>
     api.get<CourseSuggestions>(`/opportunities/${encodeURIComponent(id)}/courses`),
 
+  professions: () => api.get<Profession[]>("/professions"),
+  profession: (slug: string) =>
+    api.get<ProfessionDetail>(`/professions/${encodeURIComponent(slug)}`),
+  /** Her own word on a skill; it holds on every profession that asks for it. */
+  markProfessionSkill: (slug: string, standing: SkillStanding) =>
+    api.put<void>(`/professions/skills/${encodeURIComponent(slug)}`, { standing }),
   vacancies: {
     meta: () => api.get<VacancyMeta>("/vacancies/meta"),
     search: (params: URLSearchParams) => api.get<VacancyPage>(`/vacancies?${params.toString()}`),

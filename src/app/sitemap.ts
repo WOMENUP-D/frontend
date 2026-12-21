@@ -12,7 +12,7 @@ import { localeUrl, serverFetch } from "@/i18n/server";
  */
 
 const PUBLIC_PATHS = [
-  "/", "/dasturlar", "/imkoniyatlar", "/imkoniyatlar/biznes", "/vakansiyalar",
+  "/", "/dasturlar", "/imkoniyatlar", "/imkoniyatlar/biznes", "/vakansiyalar", "/kasblar",
   "/tadbirlar", "/talim", "/talim/kurslar", "/talim/yollar", "/yordamchi", "/hamkor", "/maxfiylik",
 ];
 
