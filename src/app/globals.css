@@ -7904,40 +7904,69 @@ body:has(.wu) { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); 
 }
 
 /* ---- Professions ---------------------------------------------------------
-   The list is an index: names large, one to a line. A profession's skills
-   hang on one branch, and the bud on each says where she stands. */
-.prf-index { list-style: none; margin: 28px 0 0; padding: 0; }
-.prf-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  padding: 22px 0;
-  border-top: 1px solid var(--border);
+   Two rows of five, siblings of the direction cards: the profession's own
+   colour and a plant cut by the corner. The pay is the figure she reads
+   first. On a profession's page it stays in a panel beside the skills, which
+   hang on one branch; the bud on each says where she stands. */
+.prf-grid {
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
 }
-.prf-row:last-child { border-bottom: 1px solid var(--border); }
-.prf-name { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.15; }
-.prf-name a { color: var(--ink); text-decoration: none; }
-.prf-name a::after { content: ""; position: absolute; inset: 0; }
-.jb-page .prf-name a:focus-visible { outline: none; }
-.prf-row:has(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 4px; }
-@media (hover: hover) { .prf-row:hover .prf-name a { color: var(--primary); } }
-.prf-about p { margin: 0; max-width: 60ch; }
-.prf-about .prf-asks { margin-top: 6px; color: var(--text-dim); font-size: 1rem; }
-.prf-count { margin: 0; color: var(--text-dim); font-size: 1rem; }
-.prf-fit { display: block; margin-top: 4px; color: var(--success); font-weight: 600; }
-@media (min-width: 900px) {
-  .prf-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) minmax(0, 2.4fr); column-gap: 32px; align-items: baseline; }
+@media (min-width: 1000px) { .prf-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
+.prf-card, .prf-side {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: color-mix(in srgb, var(--cat, var(--primary)) 20%, var(--surface));
+}
+[data-theme="dark"] :is(.prf-card, .prf-side) { background: color-mix(in oklab, var(--cat, var(--primary)) 16%, var(--surface)); }
+.prf-card { display: flex; flex-direction: column; min-height: 228px; padding: 20px 18px; border-radius: 14px; transition: background .18s ease; }
+.prf-card h2 { margin: 0; font-size: 1.12rem; font-family: var(--font-ui); font-weight: 600; line-height: 1.25; color: var(--ink); hyphens: auto; }
+.prf-card h2 a { color: inherit; text-decoration: none; }
+.prf-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.jb-page .prf-card h2 a:focus-visible { outline: none; }
+.prf-card:has(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (hover: hover) {
+  .prf-card:hover { background: color-mix(in srgb, var(--cat, var(--primary)) 30%, var(--surface)); }
+  .prf-card:hover .face-mark { transform: translate(-3%, -3%) rotate(-3deg); }
+}
+.prf-pay { margin: 14px 0 0; color: var(--text); font-size: .95rem; line-height: 1.35; }
+.prf-pay strong {
+  display: block; font-family: var(--font-display); font-weight: 600; font-size: 2.3rem; line-height: 1.1;
+  color: var(--ink); font-variant-numeric: lining-nums; white-space: nowrap;
+}
+.prf-card .prf-asks { margin: auto 0 0; padding-top: 16px; max-width: 66%; font-size: .9rem; line-height: 1.4; color: var(--text); }
+.prf-paynote { margin-top: 16px; font-size: .95rem; }
+@media (max-width: 560px) {
+  .prf-card { min-height: 196px; padding: 15px 14px; }
+  .prf-card h2 { font-size: 1rem; }
+  .prf-pay { font-size: .88rem; }
+  .prf-card .prf-pay strong { font-size: 1.75rem; }
+  .prf-card .prf-asks { max-width: none; font-size: .82rem; }
 }
 
-.prf-start { margin-top: 20px; }
+.prf-side { padding: 24px; border-radius: 18px; }
+.prf-side h2 { margin: 0; font-size: 1.05rem; font-family: var(--font-ui); font-weight: 600; color: var(--ink); }
+.prf-side .prf-pay { margin-top: 8px; }
+.prf-side .prf-pay strong { font-size: 3rem; }
+.prf-side .prf-start { display: flex; width: 100%; margin-top: 18px; }
+.prf-side .face-mark { top: -8%; bottom: auto; right: -12%; width: 46%; }
+.prf-progress { margin: 20px 0 0; color: var(--ink); font-weight: 600; font-size: 1rem; }
+.prf-progress p { margin: 0; }
+.prf-bar { display: block; height: 8px; margin-top: 10px; border-radius: 4px; overflow: hidden; background: var(--surface); }
+.prf-bar span { display: block; height: 100%; background: var(--primary); transition: width .3s ease; }
+.prf-source { margin: 18px 0 0; font-size: .9rem; line-height: 1.45; color: var(--text); }
+.prf-source a { color: inherit; text-underline-offset: 3px; }
+@media (min-width: 1000px) {
+  .prf-page { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 48px; align-items: start; }
+  .prf-page > .jb-back, .prf-page > .jb-hero { grid-column: 1; grid-area: auto; }
+  .prf-page > .prf-main { grid-column: 1; }
+  .prf-page > .prf-side { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: calc(var(--header-h) + 18px); margin-top: 44px; }
+}
 .prf-section { margin-top: 44px; }
 .prf-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; }
 .prf-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + .8vw, 1.9rem); line-height: 1.2; color: var(--ink); }
 .prf-lead { margin-top: 8px; max-width: 62ch; }
-.prf-standing { margin: 12px 0 0; font-weight: 600; color: var(--ink); }
 
-.prf-branch { list-style: none; margin: 28px 0 0; padding: 0; max-width: 820px; }
+.prf-branch { list-style: none; margin: 28px 0 0; padding: 0; }
 .prf-skill { position: relative; padding: 0 0 34px 44px; scroll-margin-top: calc(var(--header-h) + 20px); }
 .prf-skill::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: -14px; width: 2px; background: var(--gold-soft); }
 .prf-skill:last-child::before { display: none; }

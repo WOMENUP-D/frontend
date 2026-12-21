@@ -1410,6 +1410,14 @@ export interface CourseSuggestions {
 
 type Words = Record<string, string>;
 
+/** Millions of soum a month, as the named source published it. */
+export interface SalaryHint {
+  low: number | null;
+  high: number | null;
+  typical: number | null;
+  source: { name: string; url: string; year: number };
+}
+
 export interface ProfessionFit {
   known: number;
   total: number;
@@ -1419,6 +1427,7 @@ export interface Profession {
   slug: string;
   title_i18n: Words;
   summary_i18n: Words;
+  salary: SalaryHint;
   skills: Words[];
   course_count: number;
   fit: ProfessionFit | null;
@@ -1446,6 +1455,7 @@ export interface ProfessionDetail {
   slug: string;
   title_i18n: Words;
   summary_i18n: Words;
+  salary: SalaryHint;
   vacancy_query: string;
   skills: ProfessionSkill[];
   course_count: number;

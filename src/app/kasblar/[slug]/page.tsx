@@ -10,6 +10,8 @@
  * yet. She says so herself: the courses are on partner sites that report
  * nothing back. The word is always there too, so nothing rests on the drawing.
  *
+ * What the work pays, how far she is and where to start stay beside all of it.
+ *
  * When the job board is not connected the vacancies section is absent rather
  * than an empty box: the rest of the page stands on its own.
  */
@@ -20,6 +22,9 @@ import { useState } from "react";
 import { useI18n } from "@/i18n";
 import { portal, type ProfessionSkill, type SkillStanding } from "@/services/portal";
 import { useVacancyBoardShown, vacancyFailureReason } from "@/services/vacancyBoard";
+import { DirectionMark } from "@/components/DirectionMark";
+import { lookOf } from "@/components/professions/look";
+import { usePay } from "@/components/professions/usePay";
 import { ErrorNote } from "@/components/ui";
 import { SignInLink } from "@/components/auth/SignInLink";
 import { useApi } from "@/components/learning/useApi";
@@ -34,6 +39,7 @@ export default function ProfessionPage() {
   const { slug } = useParams<{ slug: string }>();
   const { data, loading, error, retry } = useApi(() => portal.profession(slug), [slug]);
   const boardShown = useVacancyBoardShown();
+  const pay = usePay();
   // Her marks since the page loaded, over what the server sent.
   const [marks, setMarks] = useState<Record<string, SkillStanding>>({});
 
@@ -87,33 +93,52 @@ export default function ProfessionPage() {
   );
 
   return (
-    <main className="wrap page jb-page">
+    <main className="wrap page jb-page prf-page" data-cat={lookOf(data.slug).colour}>
       {back}
       <header className="jb-hero">
         <h1 className="jb-h1">{tx(data.title_i18n)}</h1>
         <p className="jb-lead">{tx(data.summary_i18n)}</p>
+      </header>
+
+      <aside className="prf-side" aria-labelledby="prf-pay">
+        <DirectionMark kind={lookOf(data.slug).mark} />
+        <h2 id="prf-pay">{t("kasb.pay.title")}</h2>
+        <p className="prf-pay">
+          <strong>{pay(data.salary)}</strong> {t("kasb.pay.unit")}
+        </p>
+        {data.fit ? (
+          <div className="prf-progress">
+            <p aria-live="polite">{t("kasb.fit", { known, total: core.length })}</p>
+            <span className="prf-bar" aria-hidden="true">
+              <span style={{ width: `${core.length ? (100 * known) / core.length : 0}%` }} />
+            </span>
+          </div>
+        ) : (
+          <p className="prf-progress">
+            {t("kasb.signIn")}{" "}
+            <SignInLink className="jb-inline-link">{t("car.signInCta")}</SignInLink>
+          </p>
+        )}
         {first && (
           <a href={`#${first.slug}`} className="btn btn-primary prf-start">
             {t("kasb.start", { skill: tx(first.name_i18n) })}
           </a>
         )}
-      </header>
+        <p className="prf-source">
+          {t("kasb.pay.note")}{" "}
+          <a href={data.salary.source.url} target="_blank" rel="noopener noreferrer nofollow">
+            {t("kasb.pay.source", { name: data.salary.source.name, year: data.salary.source.year })}
+          </a>
+        </p>
+      </aside>
+
+      <div className="prf-main">
 
       {boardShown && <Vacancies query={data.vacancy_query} />}
 
       <section className="prf-section" aria-labelledby="prf-skills">
         <h2 id="prf-skills" className="prf-h2">{t("kasb.skills")}</h2>
         <p className="jb-muted prf-lead">{t("kasb.skills.lead")}</p>
-        {data.fit ? (
-          <p className="prf-standing" aria-live="polite">
-            {t("kasb.fit", { known, total: core.length })}
-          </p>
-        ) : (
-          <p className="prf-standing">
-            {t("kasb.signIn")}{" "}
-            <SignInLink className="jb-inline-link">{t("car.signInCta")}</SignInLink>
-          </p>
-        )}
         <ol className="prf-branch">
           {skills.map((skill) => (
             <Skill
@@ -124,6 +149,7 @@ export default function ProfessionPage() {
           ))}
         </ol>
       </section>
+      </div>
     </main>
   );
 }
