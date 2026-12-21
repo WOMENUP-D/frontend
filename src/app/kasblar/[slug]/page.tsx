@@ -22,7 +22,6 @@ import { useState } from "react";
 import { useI18n } from "@/i18n";
 import { portal, type ProfessionSkill, type SkillStanding } from "@/services/portal";
 import { useVacancyBoardShown, vacancyFailureReason } from "@/services/vacancyBoard";
-import { colourOf } from "@/components/professions/colour";
 import { usePay } from "@/components/professions/usePay";
 import { ErrorNote } from "@/components/ui";
 import { SignInLink } from "@/components/auth/SignInLink";
@@ -92,7 +91,7 @@ export default function ProfessionPage() {
   );
 
   return (
-    <main className="wrap page jb-page prf-page" data-cat={colourOf(data.slug)}>
+    <main className="wrap page jb-page prf-page">
       {back}
       <header className="jb-hero">
         <h1 className="jb-h1">{tx(data.title_i18n)}</h1>

@@ -1,16 +1,17 @@
 "use client";
 
 /**
- * Ten professions to choose between, two rows of five.
+ * Ten professions to choose between, three to a row.
  *
  * The figure she reads first is the pay: it is what makes the skills under it
- * worth learning. Each card is a low rectangle in a colour of its own.
+ * worth learning, and the only colour on a cool white card. The last row has
+ * one profession and room for two, so it asks the woman who has read this far
+ * without choosing whether she would like help.
  */
 
 import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { portal } from "@/services/portal";
-import { colourOf } from "@/components/professions/colour";
 import { usePay } from "@/components/professions/usePay";
 import { ErrorNote } from "@/components/ui";
 import { useApi } from "@/components/learning/useApi";
@@ -42,7 +43,7 @@ export default function ProfessionsPage() {
                   <li key={i} className="prf-card skeleton" aria-hidden="true" />
                 ))
               : data.map((item) => (
-                  <li key={item.slug} className="prf-card" data-cat={colourOf(item.slug)}>
+                  <li key={item.slug} className="prf-card">
                     <h2>
                       <Link href={`/kasblar/${item.slug}`}>{tx(item.title_i18n)}</Link>
                     </h2>
@@ -50,10 +51,19 @@ export default function ProfessionsPage() {
                       <strong>{pay(item.salary)}</strong> {t("kasb.pay.unit")}
                     </p>
                     <p className="prf-asks">
-                      {item.skills.slice(0, 2).map((skill) => tx(skill)).join(", ")}
+                      {item.skills.slice(0, 3).map((skill) => tx(skill)).join(", ")}
                     </p>
                   </li>
                 ))}
+            {!loading && data && (
+              <li className="prf-card prf-unsure">
+                <h2>{t("kasb.unsure.title")}</h2>
+                <p>{t("kasb.unsure.text")}</p>
+                <Link href="/kabinet/diagnostika" className="btn btn-primary">
+                  {t("kasb.unsure.cta")}
+                </Link>
+              </li>
+            )}
           </ul>
           <p className="jb-muted prf-paynote">{t("kasb.pay.note")}</p>
         </>

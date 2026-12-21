@@ -7904,51 +7904,51 @@ body:has(.wu) { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); 
 }
 
 /* ---- Professions ---------------------------------------------------------
-   Low rectangles, each in a colour of its own; the pay is the figure she
-   reads first. On a profession's page it stays in a panel beside the skills,
-   which hang on one branch; the bud on each says where she stands. */
+   Cool white cards, three to a row; the pay is large and the only colour on
+   them. On a profession's page it stays in a panel beside the skills, which
+   hang on one branch; the bud on each says where she stands. */
 .prf-grid {
   list-style: none; margin: 28px 0 0; padding: 0;
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
 }
-@media (min-width: 620px) { .prf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
-@media (min-width: 1360px) { .prf-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.prf-card, .prf-side { position: relative; background: color-mix(in srgb, var(--cat, var(--primary)) 26%, var(--surface)); }
-[data-theme="dark"] :is(.prf-card, .prf-side) { background: color-mix(in oklab, var(--cat, var(--primary)) 20%, var(--surface)); }
-.prf-card { display: flex; flex-direction: column; min-height: 144px; padding: 16px 18px; border-radius: 12px; transition: background .18s ease; }
-.prf-card h2 { margin: 0; font-size: 1.08rem; font-family: var(--font-ui); font-weight: 600; line-height: 1.25; color: var(--ink); }
+@media (min-width: 620px) { .prf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 1000px) { .prf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.prf-card, .prf-side { position: relative; background: #fff; border: 1px solid #d9e0e7; box-shadow: 0 1px 2px rgba(40, 55, 75, .05); }
+[data-theme="dark"] :is(.prf-card, .prf-side) { background: #221e29; border-color: #443c50; }
+.prf-card { display: flex; flex-direction: column; min-height: 216px; padding: 26px 28px; border-radius: 16px; transition: border-color .18s ease, box-shadow .18s ease; }
+.prf-card h2 { margin: 0; font-size: 1.35rem; font-family: var(--font-ui); font-weight: 600; line-height: 1.25; color: var(--ink); }
 .prf-card h2 a { color: inherit; text-decoration: none; }
 .prf-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .jb-page .prf-card h2 a:focus-visible { outline: none; }
 .prf-card:has(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media (hover: hover) {
-  .prf-card:hover { background: color-mix(in srgb, var(--cat, var(--primary)) 36%, var(--surface)); }
+  .prf-card:not(.prf-unsure):hover { border-color: #9fb0c0; box-shadow: 0 14px 30px -18px rgba(40, 55, 75, .4); }
+  [data-theme="dark"] .prf-card:not(.prf-unsure):hover { border-color: #7d7190; }
 }
-.prf-pay { margin: 14px 0 0; color: var(--text); font-size: .95rem; line-height: 1.35; }
+.prf-pay { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; color: var(--text); font-size: 1.02rem; line-height: 1.35; }
 .prf-pay strong {
-  display: block; font-family: var(--font-display); font-weight: 600; font-size: 2.3rem; line-height: 1.1;
-  color: var(--ink); font-variant-numeric: lining-nums; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 600; font-size: 3.7rem; line-height: 1;
+  color: var(--primary); font-variant-numeric: lining-nums; white-space: nowrap;
 }
-.prf-card .prf-pay { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; margin-top: 8px; font-size: .9rem; }
-.prf-card .prf-pay strong { font-size: 2.1rem; }
-.prf-card .prf-asks { margin: auto 0 0; padding-top: 8px; font-size: .9rem; line-height: 1.35; color: var(--text); }
-.prf-paynote { margin-top: 16px; font-size: .95rem; }
-/* On a phone the pay moves to the right, so the card stays a low rectangle. */
+.prf-card .prf-asks { margin: auto 0 0; padding-top: 18px; font-size: 1rem; line-height: 1.4; color: var(--text); }
+.prf-unsure { justify-content: center; align-items: flex-start; gap: 8px; }
+@media (min-width: 620px) { .prf-unsure { grid-column: span 2; } }
+.prf-unsure h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.8rem; line-height: 1.2; }
+.prf-unsure p { margin: 0; max-width: 46ch; color: var(--text); }
+.prf-unsure .btn { margin-top: 12px; }
+.prf-paynote { margin-top: 18px; font-size: 1rem; }
 @media (max-width: 619px) {
-  .prf-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 14px; min-height: 92px; padding: 14px 16px; }
-  .prf-card .prf-pay { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; margin: 0; text-align: right; font-size: .82rem; }
-  .prf-card .prf-pay strong { font-size: 1.8rem; }
-  .prf-card .prf-asks { margin: 0; padding-top: 4px; }
+  .prf-card { min-height: 0; padding: 20px; }
+  .prf-card .prf-pay strong { font-size: 3rem; }
 }
 
 .prf-side { padding: 24px; border-radius: 18px; }
 .prf-side h2 { margin: 0; font-size: 1.05rem; font-family: var(--font-ui); font-weight: 600; color: var(--ink); }
 .prf-side .prf-pay { margin-top: 8px; }
-.prf-side .prf-pay strong { font-size: 3rem; }
 .prf-side .prf-start { display: flex; width: 100%; margin-top: 18px; }
 .prf-progress { margin: 20px 0 0; color: var(--ink); font-weight: 600; font-size: 1rem; }
 .prf-progress p { margin: 0; }
-.prf-bar { display: block; height: 8px; margin-top: 10px; border-radius: 4px; overflow: hidden; background: var(--surface); }
+.prf-bar { display: block; height: 8px; margin-top: 10px; border-radius: 4px; overflow: hidden; background: var(--bg-2); }
 .prf-bar span { display: block; height: 100%; background: var(--primary); transition: width .3s ease; }
 .prf-source { margin: 18px 0 0; font-size: .9rem; line-height: 1.45; color: var(--text); }
 .prf-source a { color: inherit; text-underline-offset: 3px; }
