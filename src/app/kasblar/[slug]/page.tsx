@@ -22,8 +22,7 @@ import { useState } from "react";
 import { useI18n } from "@/i18n";
 import { portal, type ProfessionSkill, type SkillStanding } from "@/services/portal";
 import { useVacancyBoardShown, vacancyFailureReason } from "@/services/vacancyBoard";
-import { DirectionMark } from "@/components/DirectionMark";
-import { lookOf } from "@/components/professions/look";
+import { colourOf } from "@/components/professions/colour";
 import { usePay } from "@/components/professions/usePay";
 import { ErrorNote } from "@/components/ui";
 import { SignInLink } from "@/components/auth/SignInLink";
@@ -93,7 +92,7 @@ export default function ProfessionPage() {
   );
 
   return (
-    <main className="wrap page jb-page prf-page" data-cat={lookOf(data.slug).colour}>
+    <main className="wrap page jb-page prf-page" data-cat={colourOf(data.slug)}>
       {back}
       <header className="jb-hero">
         <h1 className="jb-h1">{tx(data.title_i18n)}</h1>
@@ -101,7 +100,6 @@ export default function ProfessionPage() {
       </header>
 
       <aside className="prf-side" aria-labelledby="prf-pay">
-        <DirectionMark kind={lookOf(data.slug).mark} />
         <h2 id="prf-pay">{t("kasb.pay.title")}</h2>
         <p className="prf-pay">
           <strong>{pay(data.salary)}</strong> {t("kasb.pay.unit")}
