@@ -220,6 +220,7 @@ function OpportunitiesView() {
             </>
           )}
           {vacanciesShown && <Link href="/vakansiyalar">{t("vac.toMarket")}</Link>}
+          <Link href="/kasblar">{t("nav.professions")}</Link>
           <Link href="/imkoniyatlar/biznes">{t("biz.entry")}</Link>
           <Link href="/tadbirlar">{t("nav.events")}</Link>
         </nav>

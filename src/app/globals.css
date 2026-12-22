@@ -7902,3 +7902,96 @@ body:has(.wu) { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); 
     padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px) + 112px);
   }
 }
+
+/* ---- Professions ---------------------------------------------------------
+   Cool white cards, three to a row; the pay is large and the only colour on
+   them. On a profession's page it stays in a panel beside the skills, which
+   hang on one branch; the bud on each says where she stands. */
+.prf-grid {
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+}
+@media (min-width: 620px) { .prf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 1000px) { .prf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.prf-card, .prf-side { position: relative; background: #fff; border: 1px solid #d9e0e7; box-shadow: 0 1px 2px rgba(40, 55, 75, .05); }
+[data-theme="dark"] :is(.prf-card, .prf-side) { background: #221e29; border-color: #443c50; }
+.prf-card { display: flex; flex-direction: column; min-height: 216px; padding: 26px 28px; border-radius: 16px; transition: border-color .18s ease, box-shadow .18s ease; }
+.prf-card h2 { margin: 0; font-size: 1.35rem; font-family: var(--font-ui); font-weight: 600; line-height: 1.25; color: var(--ink); }
+.prf-card h2 a { color: inherit; text-decoration: none; }
+.prf-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.jb-page .prf-card h2 a:focus-visible { outline: none; }
+.prf-card:has(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (hover: hover) {
+  .prf-card:not(.prf-unsure):hover { border-color: #9fb0c0; box-shadow: 0 14px 30px -18px rgba(40, 55, 75, .4); }
+  [data-theme="dark"] .prf-card:not(.prf-unsure):hover { border-color: #7d7190; }
+}
+.prf-pay { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; color: var(--text); font-size: 1.02rem; line-height: 1.35; }
+.prf-pay strong {
+  font-family: var(--font-display); font-weight: 600; font-size: 3.7rem; line-height: 1;
+  color: var(--primary); font-variant-numeric: lining-nums; white-space: nowrap;
+}
+.prf-card .prf-asks { margin: auto 0 0; padding-top: 18px; font-size: 1rem; line-height: 1.4; color: var(--text); }
+.prf-unsure { justify-content: center; align-items: flex-start; gap: 8px; }
+@media (min-width: 620px) { .prf-unsure { grid-column: span 2; } }
+.prf-unsure h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.8rem; line-height: 1.2; }
+.prf-unsure p { margin: 0; max-width: 46ch; color: var(--text); }
+.prf-unsure .btn { margin-top: 12px; }
+.prf-paynote { margin-top: 18px; font-size: 1rem; }
+@media (max-width: 619px) {
+  .prf-card { min-height: 0; padding: 20px; }
+  .prf-card .prf-pay strong { font-size: 3rem; }
+}
+
+.prf-side { padding: 24px; border-radius: 18px; }
+.prf-side h2 { margin: 0; font-size: 1.05rem; font-family: var(--font-ui); font-weight: 600; color: var(--ink); }
+.prf-side .prf-pay { margin-top: 8px; }
+.prf-side .prf-start { display: flex; width: 100%; margin-top: 18px; }
+.prf-progress { margin: 20px 0 0; color: var(--ink); font-weight: 600; font-size: 1rem; }
+.prf-progress p { margin: 0; }
+.prf-bar { display: block; height: 8px; margin-top: 10px; border-radius: 4px; overflow: hidden; background: var(--bg-2); }
+.prf-bar span { display: block; height: 100%; background: var(--primary); transition: width .3s ease; }
+.prf-source { margin: 18px 0 0; font-size: .9rem; line-height: 1.45; color: var(--text); }
+.prf-source a { color: inherit; text-underline-offset: 3px; }
+@media (min-width: 1000px) {
+  .prf-page { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 48px; align-items: start; }
+  .prf-page > .jb-back, .prf-page > .jb-hero { grid-column: 1; grid-area: auto; }
+  .prf-page > .prf-main { grid-column: 1; }
+  .prf-page > .prf-side { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: calc(var(--header-h) + 18px); margin-top: 44px; }
+}
+.prf-section { margin-top: 44px; }
+.prf-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; }
+.prf-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + .8vw, 1.9rem); line-height: 1.2; color: var(--ink); }
+.prf-lead { margin-top: 8px; max-width: 62ch; }
+
+.prf-branch { list-style: none; margin: 28px 0 0; padding: 0; }
+.prf-skill { position: relative; padding: 0 0 34px 44px; scroll-margin-top: calc(var(--header-h) + 20px); }
+.prf-skill::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: -14px; width: 2px; background: var(--gold-soft); }
+.prf-skill:last-child::before { display: none; }
+.prf-skill::after {
+  content: ""; position: absolute; left: 1px; top: 4px; width: 22px; height: 22px;
+  box-sizing: border-box; border-radius: 50%; border: 2px solid var(--primary); background: var(--bg);
+}
+.prf-skill.is-known::after { background: var(--primary); }
+.prf-skill.is-learning::after { background: linear-gradient(to top, var(--primary) 50%, var(--bg) 50%); }
+.prf-skill-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.prf-skill-head h3 { margin: 0; font-size: 1.25rem; line-height: 1.4; color: var(--ink); }
+.prf-plus { color: var(--text-dim); font-size: .95rem; }
+.prf-mark { display: flex; flex-wrap: wrap; margin: 0 0 0 auto; padding: 0; border: 0; min-width: 0; }
+.prf-mark label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: .95rem; color: var(--text-dim); cursor: pointer; border-bottom: 2px solid var(--border); }
+.prf-mark label.is-on { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+.prf-mark label:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (hover: hover) { .prf-mark label:hover { color: var(--ink); } }
+.prf-mark p { flex-basis: 100%; margin: 6px 0 0; color: var(--danger); font-size: .95rem; }
+.prf-note { margin: 6px 0 0; max-width: 62ch; color: var(--text); font-size: 1rem; }
+.prf-courses { list-style: none; margin: 8px 0 0; padding: 0; }
+.prf-courses li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; min-height: 44px; padding: 8px 0; }
+.prf-courses li + li { border-top: 1px solid var(--border); }
+.prf-courses a { color: var(--primary); font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.prf-courses a:hover { text-decoration-color: currentColor; }
+.prf-courses span { color: var(--text-dim); font-size: .95rem; }
+@media (max-width: 640px) {
+  .prf-skill { padding-left: 36px; }
+  .prf-mark { margin-left: 0; flex-basis: 100%; }
+  .prf-mark label { padding: 0 9px; font-size: .9rem; }
+  .prf-courses li { flex-direction: column; align-items: flex-start; }
+}

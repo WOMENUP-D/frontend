@@ -147,6 +147,7 @@ export default function LandingPage() {
             <h2 className="footer-head">{t("nav.opportunities")}</h2>
             <Link href="/imkoniyatlar">{t("mm.allOpps")}</Link>
             {vacanciesShown && <Link href="/vakansiyalar">{t("nav.vacancies")}</Link>}
+            <Link href="/kasblar">{t("nav.professions")}</Link>
             <Link href="/imkoniyatlar/biznes">{t("biz.title")}</Link>
             <Link href="/tadbirlar">{t("nav.events")}</Link>
           </nav>
